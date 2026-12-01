@@ -9,8 +9,8 @@ public class Battle {
 
     // Datorn väljer en boss slumpmässigt.
     public static Enemy generateBoss() {
-        Enemy defender1 = new Enemy("Agdemenon the Atrociuos", 150, 150);
-        Enemy defender2 = new Enemy("Tengel the Terrible", 125, 125);
+        Enemy defender1 = new Enemy("Lady Dimitrescu", 150, 150);
+        Enemy defender2 = new Enemy("Pyramid Head", 125, 125);
 
         List<Enemy> bosses = new ArrayList<>();
         bosses.add(defender1);
@@ -22,7 +22,7 @@ public class Battle {
         return boss;
     }
 
-    // Spelaren och datorn turas om tills någon vinner eller spelaren stänger menyn.
+    // Spelaren och datorn turas om tills någon vinner eller spelaren avslutar matchen.
     public Fighter play(Fighter hero, Enemy enemy, IntSupplier chooseAction) {
         BattleService battleService = new BattleService();
 
@@ -36,6 +36,8 @@ public class Battle {
                 battleService.attack(hero, enemy);
             } else if (action == 1) {
                 battleService.heal(hero, enemy);
+            } else if (action == 2) {
+                battleService.specialAttack(hero, enemy);
             } else {
                 continue;
             }

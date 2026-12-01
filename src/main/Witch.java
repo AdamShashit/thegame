@@ -1,7 +1,7 @@
 package main;
 
-public class Mage extends Fighter{
-    public Mage(String name, int health, int maxHealth) {
+public class Witch extends Fighter{
+    public Witch(String name, int health, int maxHealth) {
         super(name, health, maxHealth);
     }
 
@@ -19,7 +19,7 @@ public class Mage extends Fighter{
 
     @Override
     public String getFighterType(){
-        return FighterType.HERO.getFighterType();
+        return CharacterType.HERO.getFighterType();
     }
 
     @Override
@@ -29,6 +29,6 @@ public class Mage extends Fighter{
 
     @Override
     public String getSpecialAttack() {
-        return SpecialAttack.DEMONIC_EMBRACE.getSpecialAttack();
+        return SpecialAttack.CHAOS_EXPLOSION.getSpecialAttack();
     }
 }

@@ -1,0 +1,15 @@
+main\Vampire.class
+main\Warrior.class
+main\Weapon.class
+main\CharacterType.class
+main\MatchServer.class
+main\SpecialAttack.class
+main\Enemy.class
+main\Main.class
+main\BattleService.class
+main\MatchClient.class
+main\Battle.class
+main\Witch.class
+main\Fighter.class
+main\CombatActions.class
+Health.class

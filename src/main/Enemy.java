@@ -7,7 +7,7 @@ public class Enemy extends Fighter {
 
     @Override
     public String getFighterType(){
-        return FighterType.ENEMY.getFighterType();
+        return CharacterType.ENEMY.getFighterType();
     }
 
     public int specialAttack(){
@@ -29,6 +29,6 @@ public class Enemy extends Fighter {
 
     @Override
     public String getSpecialAttack(){
-        return SpecialAttack.DEMONIC_EMBRACE.getSpecialAttack();
+        return SpecialAttack.CHAOS_EXPLOSION.getSpecialAttack();
     }
 }

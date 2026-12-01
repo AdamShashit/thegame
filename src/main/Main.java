@@ -1,6 +1,6 @@
 package main;
 
-import javax.swing.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -8,6 +8,7 @@ import java.util.Scanner;
 public class    Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        displayMatchHistory();
 
         // Spelaren skriver sitt eget namn innan karaktären väljs.
         String playerName = "";
@@ -23,13 +24,13 @@ public class    Main {
         }
 
         // Karaktärerna som spelaren kan välja mellan.
-        Mage mage = new Mage("Leon", 80, 80);
+        Witch witch = new Witch("Leon", 80, 80);
         Warrior warrior = new Warrior("James", 100, 100);
         Vampire dio = new Vampire("Dio", 90, 90);
 
         /*
-        Enemy defender1 = new Enemy("Agdemenon the Atrociuos", 150, 150);
-        Enemy defender2 = new Enemy("Tengel the Terrible", 125, 125);
+        Enemy defender1 = new Enemy("Lady Dimitrescu", 150, 150);
+        Enemy defender2 = new Enemy("Pyramid Head", 125, 125);
         List<Enemy> bosses = new ArrayList<>();
         bosses.add(defender1);
         bosses.add(defender2);
@@ -37,7 +38,7 @@ public class    Main {
 
 
         List<Fighter> heroes = new ArrayList<>();
-        heroes.add(mage);
+        heroes.add(witch);
         heroes.add(warrior);
         heroes.add(dio);
 
@@ -75,9 +76,14 @@ public class    Main {
                     }
                 }
                 if (chosenFighter != null) {
+                    Weapon chosenWeapon = chooseWeapon(scanner);
+                    if (chosenWeapon == null) {
+                        return;
+                    }
+                    chosenFighter.setWeapon(chosenWeapon);
                     System.out.println(playerName + " has chosen: " + chosenFighter.getFighterInformation());
                     //generateBoss();
-                    startGame(chosenFighter, playerName);
+                    startGame(chosenFighter, playerName, scanner);
                     heroMenu = false;
 
                 } else {
@@ -91,27 +97,95 @@ public class    Main {
 
     }
 
-    static void startGame(Fighter hero, String playerName) {
+    public static Weapon chooseWeapon(Scanner scanner) {
+        while (true) {
+            System.out.println("Choose a weapon:");
+            System.out.println("1. Dagger (+3 damage)");
+            System.out.println("2. Sword (+5 damage)");
+            System.out.println("3. Axe (+8 damage)");
+            System.out.println("4. No weapon (+0 damage)");
+
+            if (!scanner.hasNextLine()) {
+                return null;
+            }
+
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1":
+                    return Weapon.DAGGER;
+                case "2":
+                    return Weapon.SWORD;
+                case "3":
+                    return Weapon.AXE;
+                case "4":
+                    return Weapon.NONE;
+                default:
+                    System.out.println("Invalid choice. Choose a weapon from 1 to 4.");
+            }
+        }
+    }
+
+    static void startGame(Fighter hero, String playerName, Scanner scanner) {
         Enemy enemy = Battle.generateBoss();
         Battle battle = new Battle();
-        Fighter winner = battle.play(hero, enemy, () -> chooseAction(hero, enemy));
+        Fighter winner = battle.play(hero, enemy, () -> chooseAction(scanner, hero, enemy));
 
         if (winner != null) {
             String winnerName = winner == hero ? playerName + " (" + hero.getName() + ")" : winner.getName();
             System.out.println(winnerName + " wins!");
-            JOptionPane.showMessageDialog(null, winnerName + " wins!");
+            try {
+                new MatchClient("127.0.0.1", MatchServer.DEFAULT_PORT)
+                        .sendResult(playerName, hero.getName(), enemy.getName(), winnerName);
+                System.out.println("Match result sent to the server.");
+            } catch (IOException e) {
+                System.out.println("Could not save match result on the server: " + e.getMessage());
+            }
         }
     }
 
-    static int chooseAction(Fighter hero, Enemy enemy) {
-        Object[] options = {"Attack", "Heal"};
-        JPanel panel = new JPanel();
-        panel.add(new JLabel(hero.getName() + " HP: " + hero.getHealth()));
-        panel.add(new JLabel(enemy.getName() + " HP: " + enemy.getHealth()));
-        panel.add(new JLabel("Choose an action"));
-        int result = JOptionPane.showOptionDialog(null, panel, "Battle Arena",
-                JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, null);
-        return result;
+    private static void displayMatchHistory() {
+        System.out.println("Previous match history:");
+        try {
+            List<String> history = new MatchClient("127.0.0.1", MatchServer.DEFAULT_PORT).getHistory();
+            if (history.isEmpty()) {
+                System.out.println("No matches have been saved yet.");
+                return;
+            }
+            for (String result : history) {
+                System.out.println(result);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not load match history: " + e.getMessage());
+        }
+    }
+
+    public static int chooseAction(Scanner scanner, Fighter hero, Enemy enemy) {
+        while (true) {
+            System.out.println("\n" + hero.getName() + " HP: " + hero.getHealth());
+            System.out.println("Weapon: " + hero.getWeapon().getName() +
+                    " (" + hero.getWeapon().getDamageBonus() + " bonus damage)");
+            System.out.println(enemy.getName() + " HP: " + enemy.getHealth());
+            System.out.println("Choose an action:");
+            System.out.println("1. Attack");
+            System.out.println("2. Heal");
+            System.out.println("3. " + hero.getSpecialAttack() + " (special attack)");
+
+            if (!scanner.hasNextLine()) {
+                return -1;
+            }
+
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1":
+                    return 0;
+                case "2":
+                    return 1;
+                case "3":
+                    return 2;
+                default:
+                    System.out.println("Invalid choice. Choose an action from 1 to 3.");
+            }
+        }
     }
 
 

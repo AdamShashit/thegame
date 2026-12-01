@@ -1,6 +1,6 @@
 package main;
 
-public interface FighterActions {
+public interface CombatActions {
     int heal();
     int attack();
     int specialAttack();

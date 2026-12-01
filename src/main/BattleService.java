@@ -15,7 +15,7 @@ public class BattleService {
     }
 
     public void attack(Fighter attacker, Fighter defender){
-        int damage = attacker.attack();
+        int damage = attacker.attack() + attacker.getWeapon().getDamageBonus();
         defender.takeDamage(damage);
 
         if(defender.getHealth() <= 0){
@@ -49,6 +49,9 @@ public class BattleService {
         String specialAttack = attacker.getSpecialAttack();
         int damage = attacker.specialAttack();
         defender.takeDamage(damage);
+        if (defender.getHealth() == 0) {
+            System.out.println(defender.getName() + " has been defeated");
+        }
         System.out.println(attacker.getName() + " used  " + specialAttack +
                 " and dealt " + damage + " to " + defender.getName());
         System.out.println("Damage: " + damage);
@@ -58,7 +61,7 @@ public class BattleService {
 
     public void heal(Fighter attacker){
         int oldHealth = attacker.getHealth();
-        attacker.heal(10);
+        attacker.heal(attacker.heal());
         System.out.println(attacker.getName() + " healed " + (attacker.getHealth() - oldHealth) + " HP. New HP: " + attacker.getHealth());
     }
 

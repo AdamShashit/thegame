@@ -1,11 +1,12 @@
 package main;
 
 
-public abstract class Fighter implements FighterActions {
+public abstract class Fighter implements CombatActions {
     private String name;
     private int health;
 
     private int maxHealth;
+    private Weapon weapon = Weapon.NONE;
 
     public Fighter(String name, int health, int maxHealth) {
         this.name = name;
@@ -19,6 +20,14 @@ public abstract class Fighter implements FighterActions {
 
     public int getHealth() {
         return health;
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+    public void setWeapon(Weapon weapon) {
+        this.weapon = weapon;
     }
 
     public void setHealth(int health) {

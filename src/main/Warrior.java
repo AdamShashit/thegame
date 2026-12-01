@@ -20,7 +20,7 @@ public class Warrior extends Fighter {
 
     @Override
     public String getFighterType(){
-        return FighterType.HERO.getFighterType();
+        return CharacterType.HERO.getFighterType();
     }
 
     @Override
@@ -30,6 +30,6 @@ public class Warrior extends Fighter {
 
     @Override
     public String getSpecialAttack() {
-        return SpecialAttack.HAMMER_OF_JUSTICE.getSpecialAttack();
+        return SpecialAttack.THUNDER_STRIKE.getSpecialAttack();
     }
 }

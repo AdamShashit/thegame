@@ -1,12 +1,12 @@
 package main;
 
-public enum FighterType {
+public enum CharacterType {
     HERO("Hero"),
     ENEMY("Enemy");
 
     private final String fighterType;
 
-    FighterType(String fighterType){
+    CharacterType(String fighterType){
         this.fighterType = fighterType;
     }
 

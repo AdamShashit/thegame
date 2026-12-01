@@ -57,6 +57,20 @@ public class BattleServiceTest {
     }
 
     @Test
+    void healingUsesTheFightersHealValue() {
+        Fighter healer = new Warrior("Healer", 50, 100) {
+            @Override
+            public int heal() {
+                return 25;
+            }
+        };
+
+        battleService.heal(healer);
+
+        assertEquals(75, healer.getHealth());
+    }
+
+    @Test
     void enemyCanChooseToHeal() {
         defender.setHealth(180);
         BattleService service = new BattleService(new Random() {

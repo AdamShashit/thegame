@@ -1,8 +1,8 @@
 package main;
 
 public enum SpecialAttack {
-    HAMMER_OF_JUSTICE("Hammer of Justice"),
-    DEMONIC_EMBRACE("Demonic Embrace"),
+    THUNDER_STRIKE("Thunder Strike"),
+    CHAOS_EXPLOSION("Chaos Explosion"),
     VAMPIRE_BITE("Vampire Bite");
 
     private final String specialAttack;

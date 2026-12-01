@@ -20,7 +20,7 @@ public class Vampire extends Fighter {
 
     @Override
     public String getFighterType(){
-        return FighterType.HERO.getFighterType();
+        return CharacterType.HERO.getFighterType();
     }
 
     @Override
